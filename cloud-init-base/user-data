@@ -1,0 +1,14 @@
+#cloud-config
+users:
+  - name: guest
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIICgE6ylOi1MWEO/D/sLTW1gZvj5OxvUfWaL7/q39oY guest@localhost.localdomain
+    #sudo: [ "ALL=(ALL) NOPASSWD:ALL" ]
+    lock_passwd: false
+    shell: /bin/bash
+
+ssh_pwauth: true
+
+runcmd:
+ - [ sed, -i, '/ext4 rw/{ s/rw,discard/ro,discard/ };', /etc/fstab ]
+ - [ mount, -o, 'remount,ro', '/' ]

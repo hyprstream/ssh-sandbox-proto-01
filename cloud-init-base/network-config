@@ -1,0 +1,8 @@
+version: 2
+ethernets:
+  ens3:
+    addresses: [172.16.254.2/30]
+    gateway4: 172.16.254.1
+    nameservers:
+      search: [ local ]
+      addresses: [8.8.8.8, 1.1.1.1]
